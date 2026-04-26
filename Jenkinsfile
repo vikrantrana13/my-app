@@ -2,16 +2,10 @@ pipeline {
  agent any
 
  environment {
-   IMAGE_NAME = "vikrantrana13/myapp"
+   IMAGE_NAME="vikrantrana13/myapp"
  }
 
  stages {
-
- stage('Clone Source'){
-   steps{
-      git 'https://github.com/vikrantrana13/my-app.git'
-   }
- }
 
  stage('Build Docker Image'){
    steps{
@@ -21,18 +15,18 @@ pipeline {
 
  stage('Login Docker Hub'){
    steps{
-     withCredentials([
+      withCredentials([
       string(
       credentialsId:'dockerhub-token',
       variable:'DOCKER_TOKEN'
       )
-     ]) {
+      ]) {
       sh '''
       echo $DOCKER_TOKEN | docker login \
       -u vikrantrana13 \
       --password-stdin
       '''
-     }
+      }
    }
  }
 
